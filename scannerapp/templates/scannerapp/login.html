@@ -1,0 +1,59 @@
+<!-- scannerapp/templates/scannerapp/login.html -->
+{% extends 'scannerapp/base.html' %}
+{% block content %}
+<style>
+    .auth-card {
+        max-width: 400px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border-radius: 10px;
+    }
+    .auth-card h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #005f73;
+    }
+    .auth-card input[type="text"],
+    .auth-card input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+    .auth-card button {
+        width: 100%;
+        padding: 10px;
+        background-color: #005f73;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    .auth-card button:hover {
+        background-color: #0a9396;
+    }
+    .auth-card p {
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="auth-card">
+    <h2>Login</h2>
+    {% if error %}
+        <p style="color:red; text-align:center;">{{ error }}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+    </form>
+</div>
+{% endblock %}

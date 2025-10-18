@@ -1,0 +1,72 @@
+<!-- scannerapp/templates/scannerapp/home.html -->
+{% extends 'scannerapp/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .hero-section {
+        background-image: url("{% static 'images/hero.jpg' %}");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-color: #0f172a;
+        color: #f8fafc;
+        padding: 100px 0;
+        text-align: center;
+    }
+    .hero-section h1 {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+    .hero-section p {
+        font-size: 1.2rem;
+        margin-bottom: 0;
+    }
+    .features-section {
+        background-image: url("{% static 'images/feature.jpg' %}");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-color: #f1f5f9;
+        padding: 60px 20px;
+        text-align: center;
+    }
+    .feature {
+        display: inline-block;
+        width: 250px;
+        margin: 20px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .feature h3 {
+        color: #0f172a;
+        margin-bottom: 10px;
+    }
+    .feature p {
+        color: #475569;
+        font-size: 0.95rem;
+    }
+</style>
+
+<section class="hero-section">
+    <h1>Secure Malicious URL Scanner</h1>
+    <p>Empowering users with real-time protection from harmful websites using QR code scanning and AI.</p>
+</section>
+
+<section class="features-section">
+    <div class="feature">
+        <h3><a href= "{% url 'webcam_scan' %}" class="btn-orange">Scan QR Codes</a></h3>
+        <p>Instantly scan QR codes and detect malicious URLs.</p>
+    </div>
+    <div class="feature">
+        <h3>AI Detection</h3>
+        <p>Uses machine learning to classify safe and malicious URLs.</p>
+    </div>
+    <div class="feature">
+        <h3>User Friendly</h3>
+        <p>Simple dashboard for users and admins to manage scans.</p>
+    </div>
+</section>
+{% endblock %}

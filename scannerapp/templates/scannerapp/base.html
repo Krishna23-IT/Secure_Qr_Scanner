@@ -1,0 +1,29 @@
+<!-- scannerapp/templates/scannerapp/base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Malicious URL Scanner</title>
+    <link rel="stylesheet" href="{% static 'scannerapp/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Malicious URL Scanner.</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/admin/">Admin</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="/upload/">Scan</a></li>
+            {% else %}
+                <li><a href="/login/">User</a></li>
+            {% endif %}
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

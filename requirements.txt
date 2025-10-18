@@ -1,0 +1,6 @@
+Django==3.2
+Pillow
+pyzbar
+numpy
+scikit-learn
+joblib

@@ -1,0 +1,95 @@
+{% extends 'scannerapp/base.html' %}
+{% block content %}
+<style>
+    .webcam-wrapper {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+    #qr-reader {
+        width: 100%;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .result-box {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+    .result-box span {
+        font-weight: bold;
+        color: #005f73;
+    }
+    .result-box .safe {
+        color: #10b981;
+    }
+    .result-box .malicious {
+        color: #ef4444;
+    }
+</style>
+
+<div class="webcam-wrapper">
+    <h2>Scan QR Code with Webcam</h2>
+    <div id="qr-reader"></div>
+    <div class="result-box" id="scan-result" style="display:none;">
+        <p><strong>Scanned URL:</strong> <span id="url"></span></p>
+        <p><strong>Result:</strong> <span id="result-status"></span></p>
+        <p><strong>Scanned At:</strong> <span id="scanned-at"></span></p>
+    </div>
+</div>
+
+<!-- QR Scanner Script -->
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<script>
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function onScanSuccess(decodedText, decodedResult) {
+    html5QrcodeScanner.clear(); // stop scanner
+
+    fetch("{% url 'process_webcam_scan' %}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCookie("csrftoken")
+        },
+        body: JSON.stringify({ url: decodedText })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            alert(data.error);
+            return;
+        }
+
+        document.getElementById("scan-result").style.display = "block";
+        document.getElementById("url").innerText = data.url;
+        const resultEl = document.getElementById("result-status");
+        resultEl.innerText = data.result;
+        resultEl.className = data.result === 'Safe' ? 'safe' : 'malicious';
+        document.getElementById("scanned-at").innerText = data.scanned_at;
+    })
+    .catch(error => alert("Error: " + error));
+}
+
+let html5QrcodeScanner = new Html5QrcodeScanner(
+    "qr-reader", { fps: 10, qrbox: 250 });
+html5QrcodeScanner.render(onScanSuccess);
+</script>
+{% endblock %}

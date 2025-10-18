@@ -1,0 +1,73 @@
+{% extends 'scannerapp/base.html' %}
+
+{% block content %}
+<style>
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #005f73;
+        color: white;
+        padding: 20px;
+        border-bottom: 4px solid #0a9396;
+    }
+    .dashboard-header h2 {
+        margin: 0;
+    }
+    .logout-btn {
+        background-color: #e63946;
+        padding: 10px 18px;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .upload-container {
+        background-color: #ffffff;
+        width: 400px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .upload-container input[type="file"] {
+        display: block;
+        margin: 20px auto;
+        padding: 10px;
+    }
+    .upload-container button,
+    .upload-container a {
+        background-color: #0a9396;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .upload-container button:hover,
+    .upload-container a:hover  {
+        background-color: #007f87;
+    }
+
+</style>
+
+<div class="dashboard-header">
+    <h2>QR Code Upload</h2>
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+</div>
+
+<div class="upload-container">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="qr_image" required>
+        <button type="submit">Scan</button>
+    </form>
+     <div style="margin-top: 20px;">
+      <a href="{% url 'webcam_scan' %}" >📷 Live Cam</a>
+    </div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'scannerapp/base.html' %}
+{% block content %}
+<div style="max-width: 700px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <h2>Contact Us</h2>
+    <p>If you have any questions, feedback, or need support, feel free to reach out using the form below.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px;">
+            <input type="text" name="name" placeholder="Your Name" required style="width: 100%; padding: 10px;">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <input type="email" name="email" placeholder="Your Email" required style="width: 100%; padding: 10px;">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <textarea name="message" placeholder="Your Message" rows="5" required style="width: 100%; padding: 10px;"></textarea>
+        </div>
+        <button type="submit" style="background: #005f73; color: white; border: none; padding: 10px 20px; border-radius: 5px;">Send Message</button>
+    </form>
+</div>
+{% endblock %}

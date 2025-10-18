@@ -1,0 +1,18 @@
+{% extends 'scannerapp/base.html' %}
+{% block content %}
+<div style="max-width: 900px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <h2>About Secure QR Code Scanner</h2>
+    <p style="line-height: 1.8;">
+        The <strong>Secure QR Code Scanner</strong> is an intelligent web application that allows users to upload QR codes, automatically extract embedded URLs, and analyze them using a Machine Learning model to determine whether they are safe or malicious.
+    </p>
+    <p style="line-height: 1.8;">
+        Built using <strong>Django</strong> and <strong>scikit-learn</strong>, the platform combines QR decoding and ML classification to help users avoid phishing, malware, or suspicious links hidden inside QR codes.
+    </p>
+    <p style="line-height: 1.8;">
+        This project is ideal for cybersecurity enthusiasts, researchers, or anyone concerned about web safety in the digital world.
+    </p>
+    <p style="line-height: 1.8;">
+        For any issues or contributions, please visit the <a href="{% url 'contact' %}">Contact page</a>.
+    </p>
+</div>
+{% endblock %}

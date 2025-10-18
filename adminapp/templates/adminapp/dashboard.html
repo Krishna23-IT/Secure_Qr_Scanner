@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure QR Scanner Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #005f73;
+            color: white;
+            padding: 20px;
+            font-size: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logout-button {
+            background-color: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 30px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 250px;
+            padding: 20px;
+            margin: 15px;
+            text-align: center;
+        }
+        .card h3 {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        .card p {
+            font-size: 32px;
+            font-weight: bold;
+            color: #005f73;
+        }
+        .chart-container {
+            width: 300px;
+            height: 300px;
+            margin: 40px auto;
+        }
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #fff;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #005f73;
+            color: white;
+        }
+        h2.section-title {
+            text-align: center;
+            margin-top: 40px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <span>Secure QR Scanner Dashboard</span>
+        <a href="{% url 'logout' %}" class="logout-button">Logout</a>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h3>Total Registered Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+        <div class="card">
+            <h3>Total QR Scans</h3>
+            <p>{{ total_scans }}</p>
+        </div>
+        <div class="card">
+            <h3>Malicious URLs</h3>
+            <p>{{ total_malicious }}</p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="resultChart"></canvas>
+    </div>
+
+    <h2 class="section-title">Recent QR Scans</h2>
+    <table>
+        <tr>
+            <th>User</th>
+            <th>URL</th>
+            <th>Result</th>
+            <th>Scanned At</th>
+        </tr>
+        {% for scan in recent_scans %}
+        <tr>
+            <td>{{ scan.user.username }}</td>
+            <td><a href="{{ scan.scanned_url }}" target="_blank">{{ scan.scanned_url }}</a></td>
+            <td>{{ scan.result }}</td>
+            <td>{{ scan.scanned_at|date:"Y-m-d H:i:s" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No scans found.</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2 class="section-title">Registered Users</h2>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Date Joined</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.date_joined|date:"Y-m-d H:i:s" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No users found.</td></tr>
+        {% endfor %}
+    </table>
+
+    <script>
+        const safeCount = Number("{{ safe_count|default:0 }}");
+        const maliciousCount = Number("{{ malicious_count|default:0 }}");
+
+        const ctx = document.getElementById('resultChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Safe', 'Malicious'],
+                datasets: [{
+                    data: [safeCount, maliciousCount],
+                    backgroundColor: ['#10b981', '#ef4444'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+</body>
+</html>
